@@ -1,0 +1,110 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 16px;
+    color: #222;
+    font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+    width: min(100%, 640px);
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 1.5rem;
+}
+
+label {
+    display: block;
+    margin: 16px 0 6px;
+    font-weight: 600;
+}
+
+.input-row {
+    display: flex;
+    gap: 8px;
+}
+
+input,
+select,
+button {
+    min-height: 40px;
+    padding: 8px 10px;
+    font: inherit;
+}
+
+#videoUrl {
+    min-width: 0;
+    flex: 1;
+}
+
+button,
+a {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+#message {
+    min-height: 24px;
+    margin: 12px 0;
+    color: #333;
+}
+
+#thumbnail {
+    display: block;
+    width: min(100%, 320px);
+    height: auto;
+    aspect-ratio: 1;
+    margin: 12px 0;
+    background: #fff;
+    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3));
+}
+
+#thumbnail[hidden],
+#downloadLink[hidden] {
+    display: none;
+}
+
+#thumbnail.fade-in {
+    animation: fade-in 200ms ease-out;
+}
+
+.settings {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(120px, 1fr);
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.settings label {
+    margin: 0;
+}
+
+#downloadLink {
+    display: inline-block;
+    margin-left: 12px;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 520px) {
+    .input-row {
+        flex-direction: column;
+    }
+
+    .settings {
+        grid-template-columns: 1fr;
+    }
+}

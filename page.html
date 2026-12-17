@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MP3 Cover Art Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Add YouTube artwork to an MP3</h1>
+
+        <label for="videoUrl">YouTube video URL</label>
+        <div class="input-row">
+            <input type="url" id="videoUrl" placeholder="https://www.youtube.com/watch?v=..." required>
+            <button type="button" id="fetchButton">Fetch thumbnail</button>
+        </div>
+        <p id="message" role="status" aria-live="polite">Enter a YouTube URL, fetch its thumbnail, and select an MP3.</p>
+
+        <img id="thumbnail" src="" alt="Fetched YouTube thumbnail" hidden>
+
+        <label for="audioFile">MP3 audio file</label>
+        <input type="file" id="audioFile" accept=".mp3,audio/mpeg">
+
+        <div class="settings">
+            <label for="imageSize">Cover size (pixels per side)</label>
+            <input type="number" id="imageSize" min="128" max="2000" step="1" value="1000">
+
+            <label for="cropMode">Image fit</label>
+            <select id="cropMode">
+                <option value="cover">Fill square (center crop)</option>
+                <option value="contain">Fit inside square (white padding)</option>
+            </select>
+        </div>
+
+        <button type="button" id="embedButton" disabled>Add cover to MP3</button>
+        <a id="downloadLink" hidden>Download MP3 with cover</a>
+    </main>
+    <script src="index.js"></script>
+</body>
+</html>
